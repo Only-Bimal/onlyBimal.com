@@ -4,11 +4,47 @@
 <head>
   <meta charset="UTF-8" />
   <script>
+    (function (l) {
+      if (l.search[1] === '/') {
+        var decoded = l.search.slice(1).split('&').map(function (s) {
+          return s.replace(/~and~/g, '&');
+        }).join('?');
+        window.history.replaceState(null, '', l.pathname.slice(0, -1) + decoded + l.hash);
+      }
+    }(window.location));
+  </script>
+  <script>
     (function () {
       try {
-        var storedTheme = localStorage.getItem('portfolio-theme');
+        // Keep CONSENT_SCHEMA_VERSION and CONSENT_POLICY_VERSION aligned with src/privacy/config.ts.
+        var CONSENT_KEY = 'onlybimal-consent';
+        var THEME_KEY = 'portfolio-theme';
+        var SCHEMA_VERSION = 1;
+        var POLICY_VERSION = '2026-11-30';
+
+        var storedTheme = null;
+        var rawConsent = window.localStorage.getItem(CONSENT_KEY);
+        if (rawConsent) {
+          var parsed = JSON.parse(rawConsent);
+          var expiresAtMs = parsed && typeof parsed.expiresAt === 'string' ? Date.parse(parsed.expiresAt) : NaN;
+          var hasPreferencesConsent = Boolean(
+            parsed &&
+            typeof parsed === 'object' &&
+            parsed.schemaVersion === SCHEMA_VERSION &&
+            parsed.policyVersion === POLICY_VERSION &&
+            parsed.categories &&
+            parsed.categories.necessary === true &&
+            parsed.categories.preferences === true &&
+            Number.isFinite(expiresAtMs) &&
+            expiresAtMs > Date.now()
+          );
+          if (hasPreferencesConsent) {
+            storedTheme = window.localStorage.getItem(THEME_KEY);
+          }
+        }
+
         var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+        if (storedTheme === 'dark' || (storedTheme !== 'light' && prefersDark)) {
           document.documentElement.classList.add('dark');
         } else {
           document.documentElement.classList.remove('dark');
@@ -17,18 +53,16 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <title>Bimal — Solutions Architect &amp; Appian Technical Architect</title>
   <meta name="description"
     content="Portfolio of Bimal, a seasoned Solutions Architect & Appian Technical Architect specializing in low-code/BPM, RPA, resilient cloud infrastructure, and enterprise systems." />
   <meta name="author" content="Bimal" />
   <link rel="canonical" href="https://onlybimal.com/" />
-
-  <!-- Google Fonts Preconnect & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
-    rel="stylesheet" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:title" content="Bimal — Solutions Architect &amp; Appian Technical Architect" />

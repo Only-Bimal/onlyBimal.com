@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { BrandLogo } from '@/components/BrandLogo';
 import ThemeToggle from '@/components/ThemeToggle';
 import portfolioData from '@/data/portfolioData.json';
 
@@ -51,9 +52,10 @@ const Navbar: React.FC = () => {
           <div className="flex-shrink-0">
             <a 
               href="#hero" 
-              className="text-xl font-bold text-brand-navy dark:text-slate-100 hover:text-brand-blue dark:hover:text-blue-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue rounded-md px-1"
+              className="inline-flex items-center gap-2 text-xl font-bold text-brand-navy dark:text-slate-100 hover:text-brand-blue dark:hover:text-blue-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue rounded-md px-1"
             >
-              {brandName}
+              <BrandLogo className="h-5 w-auto" />
+              <span>{brandName}</span>
             </a>
           </div>
           <div className="hidden md:flex md:items-center md:space-x-4">

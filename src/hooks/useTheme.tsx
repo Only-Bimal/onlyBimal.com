@@ -1,5 +1,14 @@
 /* eslint-disable react-refresh/only-export-components */
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { THEME_STORAGE_KEY } from "@/privacy/config";
+import { StoragePolicy } from "@/privacy/StoragePolicy";
+import { useConsent } from "@/privacy/useConsent";
 
 type Theme = "light" | "dark";
 
@@ -11,26 +20,34 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-const THEME_STORAGE_KEY = "portfolio-theme";
+function getSystemTheme(): Theme {
+  if (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+  ) {
+    return "dark";
+  }
+  return "light";
+}
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
+  const { initialized, categories, hasConsent } = useConsent();
+  const canPersistTheme = initialized && hasConsent("preferences");
+  const hasManualOverrideRef = useRef(false);
+
   const [theme, setThemeState] = useState<Theme>(() => {
-    // Check localStorage first
-    if (typeof window !== "undefined") {
-      const storedTheme = localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
+    if (canPersistTheme) {
+      const storedTheme = StoragePolicy.readItem(THEME_STORAGE_KEY, categories);
       if (storedTheme === "light" || storedTheme === "dark") {
         return storedTheme;
       }
-      // Check system preference
-      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        return "dark";
-      }
     }
-    return "light";
+    return getSystemTheme();
   });
 
+  // Apply active theme class to <html> and enforce storage consent rules.
   useEffect(() => {
     const root = document.documentElement;
     if (theme === "dark") {
@@ -38,33 +55,52 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     } else {
       root.classList.remove("dark");
     }
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Ignore localStorage errors in restricted environments
-    }
-  }, [theme]);
 
-  // Listen for system theme changes if no explicit user override exists
+    if (canPersistTheme) {
+      if (hasManualOverrideRef.current) {
+        StoragePolicy.writeItem(THEME_STORAGE_KEY, theme, categories);
+      }
+    } else {
+      StoragePolicy.removeItem(THEME_STORAGE_KEY);
+    }
+  }, [theme, canPersistTheme, categories]);
+
+  // Listen for OS theme changes when no consented saved theme or manual in-memory override exists.
   useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const handleChange = (e: MediaQueryListEvent) => {
-      const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-      if (!storedTheme) {
+      const storedTheme = canPersistTheme
+        ? StoragePolicy.readItem(THEME_STORAGE_KEY, categories)
+        : null;
+      if (!storedTheme && !hasManualOverrideRef.current) {
         setThemeState(e.matches ? "dark" : "light");
       }
     };
 
     mediaQuery.addEventListener("change", handleChange);
     return () => mediaQuery.removeEventListener("change", handleChange);
-  }, []);
+  }, [canPersistTheme, categories]);
 
   const setTheme = (newTheme: Theme) => {
+    hasManualOverrideRef.current = true;
     setThemeState(newTheme);
+    if (canPersistTheme) {
+      StoragePolicy.writeItem(THEME_STORAGE_KEY, newTheme, categories);
+    }
   };
 
   const toggleTheme = () => {
-    setThemeState((prev) => (prev === "dark" ? "light" : "dark"));
+    hasManualOverrideRef.current = true;
+    setThemeState((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      if (canPersistTheme) {
+        StoragePolicy.writeItem(THEME_STORAGE_KEY, next, categories);
+      }
+      return next;
+    });
   };
 
   return (

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Page Not Found | Bimal</title>
+  <meta name="robots" content="noindex" />
+  <script>
+    (function () {
+      var l = window.location;
+      var pathSegmentsToKeep = 0;
+      l.replace(
+        l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
+        l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') + '/?/' +
+        l.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/').replace(/&/g, '~and~') +
+        (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+        l.hash
+      );
+    }());
+  </script>
+</head>
+<body>
+  <main style="font-family: system-ui, sans-serif; max-width: 600px; margin: 4rem auto; padding: 0 1rem; text-align: center;">
+    <h1>Page Not Found</h1>
+    <p>Redirecting to the application. If you are not redirected automatically, return to the <a href="/">home page</a>.</p>
+  </main>
+</body>
+</html>

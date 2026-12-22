@@ -234,11 +234,11 @@
     ],
     "form": {
       "title": "Send a Message",
+      "description": "Submitting opens your default email application with your message pre-filled. Nothing is submitted or stored on a server.",
       "namePlaceholder": "Your name",
       "emailPlaceholder": "Your email",
       "messagePlaceholder": "Your message",
-      "submitButtonText": "Send Message",
-      "submittingButtonText": "Sending..."
+      "submitButtonText": "Compose in Email App"
     }
   },
   "footer": {
