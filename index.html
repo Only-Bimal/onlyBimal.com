@@ -19,10 +19,12 @@
         // Keep CONSENT_SCHEMA_VERSION and CONSENT_POLICY_VERSION aligned with src/privacy/config.ts.
         var CONSENT_KEY = 'onlybimal-consent';
         var THEME_KEY = 'portfolio-theme';
+        var SKIN_KEY = 'skin';
         var SCHEMA_VERSION = 1;
-        var POLICY_VERSION = '2026-11-30';
+        var POLICY_VERSION = '2026-12-25';
 
         var storedTheme = null;
+        var storedSkin = null;
         var rawConsent = window.localStorage.getItem(CONSENT_KEY);
         if (rawConsent) {
           var parsed = JSON.parse(rawConsent);
@@ -40,18 +42,31 @@
           );
           if (hasPreferencesConsent) {
             storedTheme = window.localStorage.getItem(THEME_KEY);
+            storedSkin = window.localStorage.getItem(SKIN_KEY);
           }
         }
 
-        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (storedTheme === 'dark' || (storedTheme !== 'light' && prefersDark)) {
+        // Default polarity is dark; default design skin is blueprint.
+        var resolvedTheme = storedTheme === 'light' ? 'light' : 'dark';
+        var resolvedSkin = storedSkin === 'classic' ? 'classic' : 'blueprint';
+
+        document.documentElement.setAttribute('data-theme', resolvedTheme);
+        document.documentElement.setAttribute('data-skin', resolvedSkin);
+        if (resolvedTheme === 'dark') {
           document.documentElement.classList.add('dark');
         } else {
           document.documentElement.classList.remove('dark');
         }
-      } catch (e) {}
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-skin', 'blueprint');
+        document.documentElement.classList.add('dark');
+      }
     })();
   </script>
+  <link rel="preload" href="/fonts/archivo/archivo-wght-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/geist-mono/geist-mono-wght-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -115,8 +130,6 @@
 
 <body>
   <div id="root"></div>
-  <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
-  <!-- <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script> -->
   <script type="module" src="/src/main.tsx"></script>
 </body>
 

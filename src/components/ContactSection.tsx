@@ -7,9 +7,10 @@ import {
   AlertCircle,
   CheckCircle2,
   X,
+  ArrowUpRight,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import portfolioData from "@/data/portfolioData.json";
+import { cn } from "@/lib/utils";
 
 const iconMap = {
   Mail,
@@ -40,7 +41,7 @@ const ContactSection: React.FC = () => {
   const [preparedMailtoUrl, setPreparedMailtoUrl] = useState<string | null>(null);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const field = e.target.id as FormField;
     const value = e.target.value;
@@ -76,7 +77,8 @@ const ContactSection: React.FC = () => {
     if (!trimmedEmail) {
       nextErrors.email = "Please enter your email address.";
     } else if (!EMAIL_REGEX.test(trimmedEmail)) {
-      nextErrors.email = "Please enter a valid email address (for example, you@example.com).";
+      nextErrors.email =
+        "Please enter a valid email address (for example, you@example.com).";
     }
     if (!trimmedMessage) {
       nextErrors.message = "Please enter a message before continuing.";
@@ -90,11 +92,11 @@ const ContactSection: React.FC = () => {
         title: "Please check your details",
         message:
           Object.keys(nextErrors).length === 1
-            ? Object.values(nextErrors)[0] ?? "Please fix the highlighted field."
+            ? (Object.values(nextErrors)[0] ?? "Please fix the highlighted field.")
             : "Please fill in all required fields with valid information before opening your email app.",
       });
       const firstInvalidField = (["name", "email", "message"] as FormField[]).find(
-        (key) => Boolean(nextErrors[key])
+        (key) => Boolean(nextErrors[key]),
       );
       if (firstInvalidField) {
         document.getElementById(firstInvalidField)?.focus();
@@ -105,9 +107,9 @@ const ContactSection: React.FC = () => {
     setFieldErrors({});
 
     const mailtoUrl = `mailto:${contact.email}?subject=${encodeURIComponent(
-      `Contact from ${trimmedName}`
+      `Contact from ${trimmedName}`,
     )}&body=${encodeURIComponent(
-      `From: ${trimmedName} (${trimmedEmail})\n\nMessage:\n${trimmedMessage}`
+      `From: ${trimmedName} (${trimmedEmail})\n\nMessage:\n${trimmedMessage}`,
     )}`;
 
     setPreparedMailtoUrl(mailtoUrl);
@@ -121,208 +123,263 @@ const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="bg-white dark:bg-slate-800 content-auto transition-colors duration-200">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="section-title">{contact.sectionTitle}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div>
-            <p className="text-gray-700 dark:text-slate-300 mb-6 transition-colors">
-              {contact.description}
-            </p>
-            <div className="space-y-4">
-              {contact.socials.map((social, index) => {
-                const IconComponent = iconMap[social.icon as keyof typeof iconMap] || Mail;
+    <section
+      id="contact"
+      className="hairline-b bg-background content-auto transition-colors duration-200"
+    >
+      {/* Eyebrow Bar */}
+      <div className="hairline-b">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2">
+          <span className="hud-label text-ink-muted">{contact.indexLabel}</span>
+          <span className="hud-label text-ink-faint">{contact.metaTag}</span>
+        </div>
+      </div>
+
+      {/* Main Closing CTA + Form Grid */}
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-0">
+          {/* Left: Closing Headline + Channel Rows */}
+          <div className="lg:pr-12 flex flex-col justify-between gap-10">
+            <div>
+              <h2 className="bp-reveal-heading text-4xl sm:text-5xl md:text-6xl leading-[1.03] mb-5 text-ink-strong">
+                {contact.ctaHeadline}
+              </h2>
+              <p className="text-sm sm:text-base leading-relaxed text-ink-muted max-w-lg">
+                {contact.description}
+              </p>
+            </div>
+
+            <div className="hairline-box bg-card divide-y divide-[var(--line-color)]">
+              {contact.socials.map((social) => {
+                const IconComponent =
+                  iconMap[social.icon as keyof typeof iconMap] || Mail;
                 const isExternal = social.url.startsWith("http");
 
                 return (
                   <a
-                    key={index}
+                    key={social.platform}
                     href={social.url}
-                    {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    {...(isExternal
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
                     aria-label={social.label}
-                    className="flex items-center text-gray-700 dark:text-slate-300 hover:text-brand-blue dark:hover:text-blue-400 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue rounded-md p-1"
+                    className="flex items-center justify-between gap-4 px-5 py-4 text-foreground invert-hover group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <div className="p-2 rounded-lg bg-brand-light dark:bg-slate-700 mr-3 text-brand-blue dark:text-blue-400 group-hover:bg-brand-blue group-hover:text-white dark:group-hover:bg-brand-blue dark:group-hover:text-white transition-colors">
-                      <IconComponent className="h-5 w-5" />
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <IconComponent
+                        className="h-4 w-4 shrink-0 text-primary-ink group-hover:text-invert-foreground transition-colors"
+                        aria-hidden="true"
+                      />
+                      <div className="min-w-0">
+                        <div className="hud-label text-[10px] opacity-70">
+                          {social.platform}
+                        </div>
+                        <div className="text-sm font-medium truncate">
+                          {social.displayText}
+                        </div>
+                      </div>
                     </div>
-                    <span className="font-medium">{social.displayText}</span>
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0 opacity-60 group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
                   </a>
                 );
               })}
             </div>
           </div>
-          <div className="bg-brand-light dark:bg-slate-700/60 dark:border dark:border-slate-600/50 rounded-lg p-6 shadow-sm transition-colors">
-            <h3 className="text-xl font-semibold text-brand-navy dark:text-slate-100 mb-2 transition-colors">
-              {contact.form.title}
-            </h3>
-            <p className="text-sm text-gray-600 dark:text-slate-300 mb-4">
-              {contact.form.description}
-            </p>
 
-            {formStatus && (
-              <div
-                role={formStatus.type === "error" ? "alert" : "status"}
-                aria-live={formStatus.type === "error" ? "assertive" : "polite"}
-                className={`mb-4 rounded-lg border-l-4 p-4 shadow-sm flex items-start gap-3 ${
-                  formStatus.type === "error"
-                    ? "border-red-600 bg-red-50 text-red-900 dark:border-red-400 dark:bg-red-950/60 dark:text-red-100"
-                    : "border-brand-blue bg-blue-50 text-slate-900 dark:border-blue-400 dark:bg-blue-950/50 dark:text-blue-50"
-                }`}
-              >
-                {formStatus.type === "error" ? (
-                  <AlertCircle
-                    className="h-5 w-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5"
-                    aria-hidden="true"
+          {/* Right: Mailto Contact Form */}
+          <div className="lg:pl-12 lg:border-l border-[var(--line-color)]">
+            <div className="hairline-box bg-card p-6 sm:p-8">
+              <div className="flex items-center justify-between pb-4 mb-4 hairline-b">
+                <h3 className="text-xl font-semibold text-ink-strong">
+                  {contact.form.title}
+                </h3>
+                <span className="hud-label text-[10px] text-ink-faint">
+                  Local Draft
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-ink-muted mb-5 leading-relaxed">
+                {contact.form.description}
+              </p>
+
+              {formStatus && (
+                <div
+                  role={formStatus.type === "error" ? "alert" : "status"}
+                  aria-live={formStatus.type === "error" ? "assertive" : "polite"}
+                  className={cn(
+                    "mb-5 border-l-2 p-4 flex items-start gap-3 text-sm bg-surface-sunken",
+                    formStatus.type === "error"
+                      ? "border-destructive text-foreground"
+                      : "border-primary text-foreground",
+                  )}
+                >
+                  {formStatus.type === "error" ? (
+                    <AlertCircle
+                      className="h-4 w-4 text-destructive shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <CheckCircle2
+                      className="h-4 w-4 text-primary-ink shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <div className="flex-1 space-y-1">
+                    <p className="font-semibold text-ink-strong">
+                      {formStatus.title}
+                    </p>
+                    <p className="text-ink-muted text-xs sm:text-sm">
+                      {formStatus.message}
+                    </p>
+                    {formStatus.type === "info" && preparedMailtoUrl && (
+                      <p className="pt-1 text-xs text-ink-muted">
+                        Email app didn&apos;t open?{" "}
+                        <a
+                          href={preparedMailtoUrl}
+                          className="font-semibold underline hover:no-underline text-primary-ink"
+                        >
+                          Open your email client directly
+                        </a>{" "}
+                        or email{" "}
+                        <a
+                          href={`mailto:${contact.email}`}
+                          className="font-semibold underline hover:no-underline text-primary-ink"
+                        >
+                          {contact.email}
+                        </a>
+                        .
+                      </p>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setFormStatus(null)}
+                    aria-label="Dismiss notification"
+                    className="p-1 opacity-70 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                <div>
+                  <label
+                    htmlFor="name"
+                    className="block hud-label text-ink-muted mb-1.5"
+                  >
+                    Name{" "}
+                    <span className="text-destructive" aria-hidden="true">
+                      *
+                    </span>
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    required
+                    aria-required="true"
+                    aria-invalid={Boolean(fieldErrors.name)}
+                    aria-describedby={fieldErrors.name ? "name-error" : undefined}
+                    autoComplete="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    className={cn(
+                      "skin-input",
+                      fieldErrors.name && "skin-input-error",
+                    )}
+                    placeholder={contact.form.namePlaceholder}
                   />
-                ) : (
-                  <CheckCircle2
-                    className="h-5 w-5 text-brand-blue dark:text-blue-400 shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                )}
-                <div className="flex-1 text-sm space-y-1">
-                  <p className="font-semibold">{formStatus.title}</p>
-                  <p>{formStatus.message}</p>
-                  {formStatus.type === "info" && preparedMailtoUrl && (
-                    <p className="pt-1 text-xs">
-                      Email app didn&apos;t open?{" "}
-                      <a
-                        href={preparedMailtoUrl}
-                        className="font-semibold underline hover:no-underline text-brand-blue dark:text-blue-300"
-                      >
-                        Click here to open your email client directly
-                      </a>{" "}
-                      or email{" "}
-                      <a
-                        href={`mailto:${contact.email}`}
-                        className="font-semibold underline hover:no-underline text-brand-blue dark:text-blue-300"
-                      >
-                        {contact.email}
-                      </a>
-                      .
+                  {fieldErrors.name && (
+                    <p
+                      id="name-error"
+                      className="mt-1.5 text-xs font-medium text-destructive"
+                    >
+                      {fieldErrors.name}
                     </p>
                   )}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setFormStatus(null)}
-                  aria-label="Dismiss notification"
-                  className="rounded p-1 opacity-75 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
-                >
-                  <X className="h-4 w-4" aria-hidden="true" />
+
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="block hud-label text-ink-muted mb-1.5"
+                  >
+                    Email{" "}
+                    <span className="text-destructive" aria-hidden="true">
+                      *
+                    </span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    required
+                    aria-required="true"
+                    aria-invalid={Boolean(fieldErrors.email)}
+                    aria-describedby={fieldErrors.email ? "email-error" : undefined}
+                    autoComplete="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className={cn(
+                      "skin-input",
+                      fieldErrors.email && "skin-input-error",
+                    )}
+                    placeholder={contact.form.emailPlaceholder}
+                  />
+                  {fieldErrors.email && (
+                    <p
+                      id="email-error"
+                      className="mt-1.5 text-xs font-medium text-destructive"
+                    >
+                      {fieldErrors.email}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="message"
+                    className="block hud-label text-ink-muted mb-1.5"
+                  >
+                    Message{" "}
+                    <span className="text-destructive" aria-hidden="true">
+                      *
+                    </span>
+                  </label>
+                  <textarea
+                    id="message"
+                    required
+                    aria-required="true"
+                    aria-invalid={Boolean(fieldErrors.message)}
+                    aria-describedby={
+                      fieldErrors.message ? "message-error" : undefined
+                    }
+                    rows={4}
+                    value={formData.message}
+                    onChange={handleChange}
+                    className={cn(
+                      "skin-input resize-y",
+                      fieldErrors.message && "skin-input-error",
+                    )}
+                    placeholder={contact.form.messagePlaceholder}
+                  />
+                  {fieldErrors.message && (
+                    <p
+                      id="message-error"
+                      className="mt-1.5 text-xs font-medium text-destructive"
+                    >
+                      {fieldErrors.message}
+                    </p>
+                  )}
+                </div>
+
+                <button type="submit" className="hud-btn-primary w-full py-3">
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{contact.form.submitButtonText}</span>
                 </button>
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1 transition-colors"
-                >
-                  Name <span className="text-red-500" aria-hidden="true">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  required
-                  aria-required="true"
-                  aria-invalid={Boolean(fieldErrors.name)}
-                  aria-describedby={fieldErrors.name ? "name-error" : undefined}
-                  autoComplete="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  className={`w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:border-transparent bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 transition-colors ${
-                    fieldErrors.name
-                      ? "border-red-500 dark:border-red-400 focus:ring-red-500"
-                      : "border-gray-300 dark:border-slate-600 focus:ring-brand-blue dark:focus:ring-blue-400"
-                  }`}
-                  placeholder={contact.form.namePlaceholder}
-                />
-                {fieldErrors.name && (
-                  <p
-                    id="name-error"
-                    className="mt-1.5 text-xs font-medium text-red-600 dark:text-red-400"
-                  >
-                    {fieldErrors.name}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1 transition-colors"
-                >
-                  Email <span className="text-red-500" aria-hidden="true">*</span>
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  required
-                  aria-required="true"
-                  aria-invalid={Boolean(fieldErrors.email)}
-                  aria-describedby={fieldErrors.email ? "email-error" : undefined}
-                  autoComplete="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className={`w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:border-transparent bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 transition-colors ${
-                    fieldErrors.email
-                      ? "border-red-500 dark:border-red-400 focus:ring-red-500"
-                      : "border-gray-300 dark:border-slate-600 focus:ring-brand-blue dark:focus:ring-blue-400"
-                  }`}
-                  placeholder={contact.form.emailPlaceholder}
-                />
-                {fieldErrors.email && (
-                  <p
-                    id="email-error"
-                    className="mt-1.5 text-xs font-medium text-red-600 dark:text-red-400"
-                  >
-                    {fieldErrors.email}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1 transition-colors"
-                >
-                  Message <span className="text-red-500" aria-hidden="true">*</span>
-                </label>
-                <textarea
-                  id="message"
-                  required
-                  aria-required="true"
-                  aria-invalid={Boolean(fieldErrors.message)}
-                  aria-describedby={fieldErrors.message ? "message-error" : undefined}
-                  rows={4}
-                  value={formData.message}
-                  onChange={handleChange}
-                  className={`w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:border-transparent bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-400 transition-colors ${
-                    fieldErrors.message
-                      ? "border-red-500 dark:border-red-400 focus:ring-red-500"
-                      : "border-gray-300 dark:border-slate-600 focus:ring-brand-blue dark:focus:ring-blue-400"
-                  }`}
-                  placeholder={contact.form.messagePlaceholder}
-                ></textarea>
-                {fieldErrors.message && (
-                  <p
-                    id="message-error"
-                    className="mt-1.5 text-xs font-medium text-red-600 dark:text-red-400"
-                  >
-                    {fieldErrors.message}
-                  </p>
-                )}
-              </div>
-              <Button
-                type="submit"
-                className="w-full bg-brand-blue hover:bg-brand-navy text-white flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-navy"
-              >
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                {contact.form.submitButtonText}
-              </Button>
-            </form>
+              </form>
+            </div>
           </div>
         </div>
       </div>

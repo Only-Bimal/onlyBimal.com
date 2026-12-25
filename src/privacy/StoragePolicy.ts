@@ -1,9 +1,14 @@
-import { CONSENT_STORAGE_KEY, THEME_STORAGE_KEY } from "./config";
+import {
+  CONSENT_STORAGE_KEY,
+  SKIN_STORAGE_KEY,
+  THEME_STORAGE_KEY,
+} from "./config";
 import type { ConsentCategories, ConsentCategoryId } from "./types";
 
 const STORAGE_KEY_CATEGORIES: Readonly<Record<string, ConsentCategoryId>> = {
   [CONSENT_STORAGE_KEY]: "necessary",
   [THEME_STORAGE_KEY]: "preferences",
+  [SKIN_STORAGE_KEY]: "preferences",
 };
 
 export class StoragePolicy {
@@ -63,6 +68,7 @@ export class StoragePolicy {
   static enforce(categories: ConsentCategories): void {
     if (!categories.preferences) {
       StoragePolicy.removeItem(THEME_STORAGE_KEY);
+      StoragePolicy.removeItem(SKIN_STORAGE_KEY);
     }
   }
 }

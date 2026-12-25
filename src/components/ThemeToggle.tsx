@@ -1,6 +1,7 @@
 import React from "react";
 import { Sun, Moon } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
+import { cn } from "@/lib/utils";
 
 interface ThemeToggleProps {
   className?: string;
@@ -16,27 +17,30 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className = "" }) => {
       onClick={toggleTheme}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       title={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className={`relative inline-flex items-center justify-center p-2 rounded-lg text-gray-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-700/70 hover:text-brand-blue dark:hover:text-blue-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue dark:focus-visible:ring-blue-400 transition-colors duration-200 ${className}`}
+      className={cn(
+        "relative inline-flex items-center justify-center p-2 text-ink-muted hover:bg-invert hover:text-invert-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors duration-150",
+        className,
+      )}
     >
-      <span className="sr-only">Toggle theme</span>
-      <div className="relative w-5 h-5 flex items-center justify-center">
+      <span className="sr-only">
+        {isDark ? "Switch to light theme" : "Switch to dark theme"}
+      </span>
+      <span className="relative w-4 h-4 flex items-center justify-center">
         <Sun
-          className={`h-5 w-5 absolute transition-all duration-300 transform ${
-            isDark
-              ? "rotate-0 scale-100 opacity-100 text-amber-400"
-              : "-rotate-90 scale-0 opacity-0 text-gray-700"
-          }`}
+          className={cn(
+            "h-4 w-4 absolute transition-all duration-200",
+            isDark ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0",
+          )}
           aria-hidden="true"
         />
         <Moon
-          className={`h-5 w-5 absolute transition-all duration-300 transform ${
-            isDark
-              ? "rotate-90 scale-0 opacity-0 text-slate-200"
-              : "rotate-0 scale-100 opacity-100 text-brand-navy"
-          }`}
+          className={cn(
+            "h-4 w-4 absolute transition-all duration-200",
+            isDark ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100",
+          )}
           aria-hidden="true"
         />
-      </div>
+      </span>
     </button>
   );
 };

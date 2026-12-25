@@ -1,73 +1,89 @@
-# Welcome to your Lovable project
+# OnlyBimal.com
 
-## Project info
+Personal portfolio website for **Bimal**, a Solutions Architect & Appian Technical Architect with 15+ years of experience in low-code/BPM (Appian), RPA (UiPath, Blue Prism), full-stack .NET/web engineering, and cloud infrastructure.
 
-**URL**: https://lovable.dev/projects/3b4014fb-056b-46c9-9dec-e666ab1b6324
+Live site: [https://onlybimal.com](https://onlybimal.com)
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## Features
 
-**Use Lovable**
+- **Dual Theme System (`Blueprint` ↔ `Classic`) + `Dark` ↔ `Light` Mode**
+  - **`Blueprint` (default):** Architectural hairline grid, orbital spiral hero with 8 interactive official technology logos (Appian, AWS, UiPath, Blue Prism, `.NET`, Docker, Kubernetes, React) that link to their official sites and reveal labels on hover, traveling right-edge scroll ruler with odometer `%` indicator, scroll-linked reveals, and `Lenis` smooth scrolling.
+  - **`Classic`:** Preserves the original single-page portfolio layout, `/hero.avif` visual, rounded blue/navy palette, and chronological timeline.
+  - Both themes support `Dark` (default) and `Light` polarity independently via navbar toggles.
+- **Self-Hosted Assets (Zero External Font/CDN Requests)**
+  - Local SIL OFL-1.1 webfonts in `public/fonts/` (`Archivo`, `Instrument Serif`, `Geist Mono`, `Inter`, `Poppins`).
+  - Local official brand SVG logos in `public/logos/`.
+- **Data-Driven Content:** All portfolio copy, navigation, experience, skills, education, certifications, and spiral technology badges live in `src/data/portfolioData.json`.
+- **Privacy & Consent System:** First-party `localStorage` consent gating (`onlybimal-consent` strictly necessary; `portfolio-theme` and `skin` stored only with optional **Preferences** consent), with `/privacy-policy`, `/cookie-policy`, and a keyboard- and wheel-scrollable **Privacy Preferences** dialog.
+- **Accessible Local Contact Form:** Client-side validation that prepares a `mailto:` draft in your default email application without sending data to a server.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/3b4014fb-056b-46c9-9dec-e666ab1b6324) and start prompting.
+---
 
-Changes made via Lovable will be committed automatically to this repo.
+## Tech Stack
 
-**Use your preferred IDE**
+- **Core:** React 18, TypeScript, Vite 5 (`@vitejs/plugin-react-swc`)
+- **Styling & UI:** Tailwind CSS 3, Radix UI primitives, Lucide React
+- **Routing & State:** React Router DOM v7, React Helmet Async, TanStack Query
+- **Smooth Scroll:** Lenis
+- **Forms:** React Hook Form, Zod
+- **Hosting & CI/CD:** GitHub Actions → GitHub Pages (`CNAME` → `onlybimal.com`)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+---
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Project Structure
 
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone https://github.com/Only-Bimal/onlyBimal.com.git
-
-# Step 2: Navigate to the project directory.
-cd onlybimal.com
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```text
+OnlyBimal.com/
+├── .github/workflows/deploy.yml   # Automated GitHub Pages deployment on push to main
+├── docs/                          # Implementation plans, walkthroughs, and privacy notes
+├── public/
+│   ├── fonts/                     # Self-hosted SIL OFL-1.1 webfonts + OFL.txt notices
+│   ├── logos/                     # Self-hosted official SVG logos for the Blueprint hero
+│   ├── hero.avif                  # Classic theme hero illustration
+│   ├── resume.pdf                 # Downloadable resume
+│   ├── robots.txt
+│   └── sitemap.xml
+├── src/
+│   ├── components/                # Shared navbar, footer, Blueprint sections, privacy & UI primitives
+│   ├── data/portfolioData.json    # Structured portfolio content
+│   ├── hooks/                     # useTheme, useSkin, useLenis, use-mobile, use-toast
+│   ├── pages/                     # Index (skin dispatcher), PrivacyPolicy, CookiePolicy, NotFound
+│   ├── privacy/                   # Consent config, storage policy, provider & services
+│   ├── styles/fonts.css           # Self-hosted @font-face declarations
+│   └── themes/
+│       ├── blueprint/             # Blueprint layout: spiral hero, traveling scroll ruler, reveal hook
+│       └── classic/               # Restored original Classic portfolio components
+├── CNAME
+├── index.html
+├── tailwind.config.ts
+└── vite.config.ts
 ```
 
-**Edit a file directly in GitHub**
+---
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Local Development
 
-**Use GitHub Codespaces**
+```sh
+# 1. Install dependencies
+npm install
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+# 2. Start the development server
+npm run dev
 
-## What technologies are used for this project?
+# 3. Lint source files
+npm run lint
 
-This project is built with:
+# 4. Build for production
+npm run build
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+# 5. Preview the production build locally
+npm run preview
+```
 
-## How can I deploy this project?
+---
 
-Simply open [Lovable](https://lovable.dev/projects/3b4014fb-056b-46c9-9dec-e666ab1b6324) and click on Share -> Publish.
+## Deployment
 
-## Can I connect a custom domain to my Lovable project?
-
-Yes it is!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Pushing to the `main` branch triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which runs `npm ci`, builds `dist/` with Vite, and deploys automatically to **GitHub Pages** for `onlybimal.com`.

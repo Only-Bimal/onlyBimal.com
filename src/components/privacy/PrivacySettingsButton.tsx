@@ -18,7 +18,7 @@ export const PrivacySettingsButton: React.FC<PrivacySettingsButtonProps> = ({
       type="button"
       onClick={openPreferences}
       className={cn(
-        "text-sm text-gray-300 hover:text-white underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded px-1 transition-colors",
+        "text-sm text-ink-muted hover:text-ink-strong underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring px-1 transition-colors",
         className,
       )}
     >

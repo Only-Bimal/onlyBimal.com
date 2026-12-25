@@ -10,7 +10,7 @@ import { THEME_STORAGE_KEY } from "@/privacy/config";
 import { StoragePolicy } from "@/privacy/StoragePolicy";
 import { useConsent } from "@/privacy/useConsent";
 
-type Theme = "light" | "dark";
+export type Theme = "light" | "dark";
 
 interface ThemeContextType {
   theme: Theme;
@@ -19,16 +19,6 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-
-function getSystemTheme(): Theme {
-  if (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches
-  ) {
-    return "dark";
-  }
-  return "light";
-}
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
@@ -44,12 +34,12 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
         return storedTheme;
       }
     }
-    return getSystemTheme();
+    return "dark";
   });
 
-  // Apply active theme class to <html> and enforce storage consent rules.
   useEffect(() => {
     const root = document.documentElement;
+    root.setAttribute("data-theme", theme);
     if (theme === "dark") {
       root.classList.add("dark");
     } else {
@@ -65,25 +55,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }, [theme, canPersistTheme, categories]);
 
-  // Listen for OS theme changes when no consented saved theme or manual in-memory override exists.
-  useEffect(() => {
-    if (typeof window === "undefined") {
-      return;
-    }
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleChange = (e: MediaQueryListEvent) => {
-      const storedTheme = canPersistTheme
-        ? StoragePolicy.readItem(THEME_STORAGE_KEY, categories)
-        : null;
-      if (!storedTheme && !hasManualOverrideRef.current) {
-        setThemeState(e.matches ? "dark" : "light");
-      }
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, [canPersistTheme, categories]);
-
   const setTheme = (newTheme: Theme) => {
     hasManualOverrideRef.current = true;
     setThemeState(newTheme);
@@ -95,7 +66,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   const toggleTheme = () => {
     hasManualOverrideRef.current = true;
     setThemeState((prev) => {
-      const next = prev === "dark" ? "light" : "dark";
+      const next: Theme = prev === "dark" ? "light" : "dark";
       if (canPersistTheme) {
         StoragePolicy.writeItem(THEME_STORAGE_KEY, next, categories);
       }

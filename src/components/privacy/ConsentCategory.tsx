@@ -17,29 +17,27 @@ export const ConsentCategory: React.FC<ConsentCategoryProps> = ({
   const descriptionId = `${switchId}-description`;
 
   return (
-    <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900/50 p-4 transition-colors">
+    <div className="hairline-box bg-surface-sunken/70 p-4 transition-colors">
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <label
               htmlFor={switchId}
-              className="text-base font-semibold text-brand-navy dark:text-slate-100 cursor-pointer"
+              className="text-base font-semibold text-ink-strong cursor-pointer"
             >
               {category.name}
             </label>
             {category.required ? (
-              <span className="inline-flex items-center rounded-full bg-brand-blue/10 dark:bg-blue-500/20 px-2.5 py-0.5 text-xs font-medium text-brand-blue dark:text-blue-300">
+              <span className="hud-tag border-primary/50 text-primary-ink">
                 Always Active
               </span>
             ) : (
-              <span className="inline-flex items-center rounded-full bg-slate-200 dark:bg-slate-700 px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:text-slate-300">
-                Optional
-              </span>
+              <span className="hud-tag">Optional</span>
             )}
           </div>
           <p
             id={descriptionId}
-            className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"
+            className="text-sm text-ink-muted leading-relaxed"
           >
             {category.description}
           </p>
@@ -61,16 +59,14 @@ export const ConsentCategory: React.FC<ConsentCategoryProps> = ({
         </div>
       </div>
 
-      <div className="mt-3 space-y-1.5 border-t border-slate-200/80 dark:border-slate-700/80 pt-3 text-xs text-slate-600 dark:text-slate-400">
+      <div className="mt-3 space-y-1.5 hairline-t pt-3 text-xs text-ink-muted">
         <p>
-          <span className="font-semibold text-slate-700 dark:text-slate-300">
-            Purpose:
-          </span>{" "}
+          <span className="font-semibold text-foreground">Purpose:</span>{" "}
           {category.purpose}
         </p>
         {category.associatedServices.length > 0 && (
           <div>
-            <span className="font-semibold text-slate-700 dark:text-slate-300">
+            <span className="font-semibold text-foreground">
               Associated services:
             </span>{" "}
             <span>{category.associatedServices.join("; ")}</span>

@@ -10,11 +10,12 @@
   "navigation": {
     "brandName": "Bimal",
     "links": [
-      { "name": "About", "href": "#about", "id": "about" },
-      { "name": "Experience", "href": "#experience", "id": "experience" },
-      { "name": "Skills", "href": "#skills", "id": "skills" },
-      { "name": "Education", "href": "#education", "id": "education" },
-      { "name": "Contact", "href": "#contact", "id": "contact" }
+      { "name": "About", "href": "#about", "id": "about", "rulerLabel": "ABOUT" },
+      { "name": "Highlights", "href": "#highlights", "id": "highlights", "rulerLabel": "HIGHLIGHTS" },
+      { "name": "Experience", "href": "#experience", "id": "experience", "rulerLabel": "EXPERIENCE" },
+      { "name": "Skills", "href": "#skills", "id": "skills", "rulerLabel": "SKILLS" },
+      { "name": "Education", "href": "#education", "id": "education", "rulerLabel": "EDUCATION" },
+      { "name": "Contact", "href": "#contact", "id": "contact", "rulerLabel": "CONTACT" }
     ]
   },
   "hero": {
@@ -29,6 +30,21 @@
       "text": "Download Resume",
       "href": "/resume.pdf"
     },
+    "metaStrip": [
+      "15+ YEARS EXPERIENCE",
+      "APPIAN · RPA · AWS",
+      "DELHI-NCR, INDIA"
+    ],
+    "orbitalBadges": [
+      { "label": "Appian", "shortCode": "AP", "accentKey": "blue", "logo": "/logos/appian.svg", "url": "https://appian.com/", "brandColor": "#2423D5" },
+      { "label": "AWS", "shortCode": "AW", "accentKey": "amber", "logo": "/logos/aws.svg", "url": "https://aws.amazon.com/", "brandColor": "#FF9900" },
+      { "label": "UiPath", "shortCode": "UI", "accentKey": "coral", "logo": "/logos/uipath.svg", "url": "https://www.uipath.com/", "brandColor": "#FA4616" },
+      { "label": "Blue Prism", "shortCode": "BP", "accentKey": "teal", "logo": "/logos/blueprism.svg", "url": "https://www.blueprism.com/", "brandColor": "#0076CE" },
+      { "label": ".NET", "shortCode": ".N", "accentKey": "violet", "logo": "/logos/dotnet.svg", "url": "https://dotnet.microsoft.com/", "brandColor": "#6C42C2" },
+      { "label": "Docker", "shortCode": "DK", "accentKey": "emerald", "logo": "/logos/docker.svg", "url": "https://www.docker.com/", "brandColor": "#019BC6" },
+      { "label": "Kubernetes", "shortCode": "K8", "accentKey": "orange", "logo": "/logos/kubernetes.svg", "url": "https://kubernetes.io/", "brandColor": "#326CE5" },
+      { "label": "React", "shortCode": "RX", "accentKey": "lime", "logo": "/logos/react.svg", "url": "https://react.dev/", "brandColor": "#08B8D9" }
+    ],
     "image": {
       "src": "/hero.avif",
       "alt": "DevOps and Solutions Architecture Illustration",
@@ -37,32 +53,52 @@
     }
   },
   "about": {
+    "indexLabel": "01 / ABOUT",
+    "metaTag": "15+ YEARS · BPM · RPA · CLOUD",
     "sectionTitle": "About Me",
+    "headline": "Enterprise systems. Built to last.",
     "intro": "I am a proactive professional with over 15 years of experience in designing, implementing, and deploying low-code/no-code solutions using BPM tools such as Appian. My expertise extends to low-code/no-code solutions, hyper-automation, RPA platforms like Blue Prism and UiPath, and enterprise solution development across diverse industries, including insurance, cloud migration, retail, and education. With a strong technical background in .NET, C#, VB.NET, and SQL databases, I have successfully led and contributed to various high-impact projects, delivering efficiency, cost savings, and enhanced solutions. My experience spans across client interaction, consulting, designing, development and project management.",
+    "highlightsIndexLabel": "02 / HIGHLIGHTS",
+    "highlightsMetaTag": "CORE CAPABILITIES",
+    "highlightsTitle": "Built for",
+    "highlightsTitleAccent": "scale.",
+    "highlightsSubtitle": "Six disciplines spanning architecture, automation, delivery, and technical leadership.",
     "highlights": [
       {
         "title": "Low-Code/No-Code Development",
-        "description": "Solution development with Appian to streamline business processes."
+        "description": "Solution development with Appian to streamline business processes.",
+        "accentKey": "blue",
+        "icon": "Workflow"
       },
       {
         "title": "Robotic Process Automation (RPA)",
-        "description": "Design and implementation of automation solutions using UiPath and Blue Prism."
+        "description": "Design and implementation of automation solutions using UiPath and Blue Prism.",
+        "accentKey": "coral",
+        "icon": "Bot"
       },
       {
         "title": "Software Development",
-        "description": "Full-cycle software development experience using .NET, C#, and SQL."
+        "description": "Full-cycle software development experience using .NET, C#, and SQL.",
+        "accentKey": "violet",
+        "icon": "Code2"
       },
       {
         "title": "Project Management",
-        "description": "Expertise in handling projects from conceptualization to deployment."
+        "description": "Expertise in handling projects from conceptualization to deployment.",
+        "accentKey": "amber",
+        "icon": "Layers"
       },
       {
         "title": "Agile Methodologies",
-        "description": "Proficient in Scrum and Kanban frameworks."
+        "description": "Proficient in Scrum and Kanban frameworks.",
+        "accentKey": "emerald",
+        "icon": "GitBranch"
       },
       {
         "title": "Client Interaction & Consulting",
-        "description": "Strong experience in engaging with clients and understanding business requirements."
+        "description": "Strong experience in engaging with clients and understanding business requirements.",
+        "accentKey": "teal",
+        "icon": "Users"
       }
     ],
     "additionalParagraphs": [
@@ -78,27 +114,39 @@
     ]
   },
   "skills": {
+    "indexLabel": "04 / SKILLS",
+    "metaTag": "STACK & PLATFORMS",
     "sectionTitle": "Technical Skills",
     "categories": [
       {
         "title": "Cloud Platforms",
+        "accentKey": "amber",
+        "code": "CLD",
         "skills": ["AWS", "Azure"]
       },
       {
         "title": "Programming Languages",
+        "accentKey": "blue",
+        "code": "LNG",
         "skills": ["JavaScript", "TypeScript", "C#", ".Net Framework"]
       },
       {
         "title": "Databases",
+        "accentKey": "emerald",
+        "code": "DB",
         "skills": ["MS Sql Server", "Oracle", "MySQL", "MongoDB"]
       },
       {
         "title": "Web Technologies",
+        "accentKey": "violet",
+        "code": "WEB",
         "skills": ["Node.js", "Express", "React", "AngularJS", "HTML", "CSS"]
       }
     ]
   },
   "experience": {
+    "indexLabel": "03 / EXPERIENCE",
+    "metaTag": "CAREER TIMELINE · 2008—PRESENT",
     "sectionTitle": "Professional Experience",
     "items": [
       {
@@ -106,13 +154,15 @@
         "company": "EXL Service",
         "period": "Apr 2018 - Present",
         "location": "Delhi-NCR, India",
+        "accentKey": "blue",
+        "tags": ["APPIAN", "AI WORKFLOWS", "LEADERSHIP"],
         "description": [
           "As an Appian Technical Architect at EXL, I provide strategic direction and technical leadership to our Appian practice. I oversee the end-to-end delivery of Appian projects, ensuring adherence to best practices, scalability, and performance optimization. My role involves collaborating with stakeholders to understand business requirements and translate them into technical solutions.",
           "My role involves:",
-          "✅      Architecting robust Appian solutions that drive business efficiency",
-          "✅      Leading cross-functional teams to deliver high-quality applications",
-          "✅      Implementing automation and AI-driven workflows to enhance process optimization",
-          "✅      Mentoring developers and fostering a culture of innovation",
+          "Architecting robust Appian solutions that drive business efficiency",
+          "Leading cross-functional teams to deliver high-quality applications",
+          "Implementing automation and AI-driven workflows to enhance process optimization",
+          "Mentoring developers and fostering a culture of innovation",
           "With a passion for excellence and continuous improvement, I strive to push the boundaries of low-code development and create impactful, future-ready Appian solutions."
         ]
       },
@@ -121,6 +171,8 @@
         "company": "HCL Technologies",
         "period": "Jul 2011 - Mar 2018",
         "location": "Delhi-NCR, India",
+        "accentKey": "coral",
+        "tags": ["BLUE PRISM", "FRAMEWORKS", "MENTORING"],
         "description": [
           "I mentored and managed the team for multiple projects I worked upon. Additionally, I designed and coded the reusable frameworks for the projects. Additionally, I worked on automation of the current work using Blue Prism."
         ]
@@ -130,6 +182,8 @@
         "company": "Boss Computech",
         "period": "Sep 2010 - Jul 2011",
         "location": "Delhi-NCR, India",
+        "accentKey": "violet",
+        "tags": ["DELPHI", "VB.NET", "C#"],
         "description": [
           "I was responsible for the development of the windows application which was the backend engine for the frontend application. I worked on the design and development of the application using Delphi, VB.Net, and C#."
         ]
@@ -139,6 +193,8 @@
         "company": "Interactive Education Ltd.",
         "period": "May 2008 - Aug 2010",
         "location": "Delhi-NCR, India",
+        "accentKey": "teal",
+        "tags": ["WINDOWS", "MAC", "HARDWARE"],
         "description": [
           "I was responsible for the development of the windows & mac application which was used to interface the client's hardware to the software. I was also responsible for the hardware design and testing for the client. I worked on the design and development using VB.Net, and C#."
         ]
@@ -146,6 +202,8 @@
     ]
   },
   "education": {
+    "indexLabel": "04B / CREDENTIALS",
+    "metaTag": "DEGREES & CERTIFICATIONS",
     "sectionTitle": "Education & Certifications",
     "educationHeading": "Education",
     "certificationsHeading": "Certifications",
@@ -177,36 +235,44 @@
         "degree": "Appian Foundation Certification",
         "institution": "Appian",
         "period": "2021",
-        "location": "Online"
+        "location": "Online",
+        "accentKey": "blue"
       },
       {
         "degree": "AWS Certified Cloud Practitioner",
         "institution": "Amazon Web Services",
         "period": "2021",
-        "location": "Online"
+        "location": "Online",
+        "accentKey": "amber"
       },
       {
         "degree": "UiPath RPA Solution Architect",
         "institution": "UiPath",
         "period": "2020",
-        "location": "Online"
+        "location": "Online",
+        "accentKey": "coral"
       },
       {
         "degree": "UiPath RPA Business Analyst",
         "institution": "UiPath",
         "period": "2020",
-        "location": "Online"
+        "location": "Online",
+        "accentKey": "orange"
       },
       {
         "degree": "UiPath Developer Foundation",
         "institution": "UiPath",
         "period": "2018",
-        "location": "Online"
+        "location": "Online",
+        "accentKey": "teal"
       }
     ]
   },
   "contact": {
+    "indexLabel": "05 / CONTACT",
+    "metaTag": "OPEN TO CONVERSATIONS",
     "sectionTitle": "Get In Touch",
+    "ctaHeadline": "Let's build something resilient.",
     "description": "I'm always open to discussing new projects, architecture consultations, or leadership opportunities. Feel free to reach out to me through any of the channels below.",
     "email": "contact@onlybimal.com",
     "socials": [

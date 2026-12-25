@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ShieldCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -12,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { CONSENT_CATEGORIES } from "@/privacy/config";
 import { useConsent } from "@/privacy/useConsent";
+import { pauseLenis, resumeLenis } from "@/hooks/useLenis";
 import type { OptionalConsentPreferences } from "@/privacy/types";
 import { ConsentCategory } from "./ConsentCategory";
 
@@ -29,6 +29,8 @@ export const ConsentPreferences: React.FC = () => {
     withdrawConsent,
   } = useConsent();
 
+  const scrollAreaRef = useRef<HTMLDivElement | null>(null);
+
   const [draft, setDraft] = useState<OptionalConsentPreferences>({
     preferences: categories.preferences,
     analytics: categories.analytics,
@@ -36,13 +38,18 @@ export const ConsentPreferences: React.FC = () => {
   });
 
   useEffect(() => {
-    if (isPreferencesOpen) {
-      setDraft({
-        preferences: categories.preferences,
-        analytics: categories.analytics,
-        externalContent: categories.externalContent,
-      });
-    }
+    if (!isPreferencesOpen) return;
+
+    setDraft({
+      preferences: categories.preferences,
+      analytics: categories.analytics,
+      externalContent: categories.externalContent,
+    });
+
+    pauseLenis();
+    return () => {
+      resumeLenis();
+    };
   }, [
     isPreferencesOpen,
     categories.preferences,
@@ -64,28 +71,77 @@ export const ConsentPreferences: React.FC = () => {
     }
   };
 
+  const handleDialogKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const el = scrollAreaRef.current;
+    if (!el) return;
+
+    const target = e.target as HTMLElement | null;
+    if (
+      target &&
+      (target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.tagName === "SELECT")
+    ) {
+      return;
+    }
+
+    const pageStep = Math.max(180, Math.round(el.clientHeight * 0.8));
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      el.scrollTop += 64;
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      el.scrollTop -= 64;
+    } else if (e.key === "PageDown") {
+      e.preventDefault();
+      el.scrollTop += pageStep;
+    } else if (e.key === "PageUp") {
+      e.preventDefault();
+      el.scrollTop -= pageStep;
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      el.scrollTop = 0;
+    } else if (e.key === "End") {
+      e.preventDefault();
+      el.scrollTop = el.scrollHeight;
+    }
+  };
+
+  const handleDialogWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    const el = scrollAreaRef.current;
+    if (!el) return;
+    // Ensure wheel events anywhere inside the dialog scroll the category list smoothly
+    if (!el.contains(e.target as Node)) {
+      el.scrollTop += e.deltaY;
+    }
+    e.stopPropagation();
+  };
+
   return (
     <Dialog open={isPreferencesOpen} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-h-[90vh] flex flex-col p-0 overflow-hidden">
-        <DialogHeader className="px-6 pt-6 pb-4 border-b border-slate-200 dark:border-slate-700">
+      <DialogContent
+        onKeyDown={handleDialogKeyDown}
+        onWheel={handleDialogWheel}
+        data-lenis-prevent=""
+        className="max-h-[90vh] flex flex-col p-0 overflow-hidden"
+      >
+        <DialogHeader className="px-6 pt-6 pb-4 hairline-b shrink-0">
           <div className="flex items-center gap-2 pr-6">
             <ShieldCheck
-              className="h-5 w-5 text-brand-blue dark:text-blue-400 shrink-0"
+              className="h-5 w-5 text-primary-ink shrink-0"
               aria-hidden="true"
             />
             <DialogTitle>Privacy Preferences</DialogTitle>
           </div>
           <DialogDescription>
             Choose which storage and integration categories you allow on{" "}
-            <span className="font-medium text-slate-800 dark:text-slate-200">
-              onlybimal.com
-            </span>
-            . Strictly necessary storage remains enabled so the site and your
+            <span className="font-medium text-foreground">onlybimal.com</span>.
+            Strictly necessary storage remains enabled so the site and your
             privacy choices work reliably. Read our{" "}
             <Link
               to="/privacy-policy"
               onClick={closePreferences}
-              className="text-brand-blue dark:text-blue-400 underline hover:no-underline font-medium"
+              className="text-primary-ink underline hover:no-underline font-medium"
             >
               Privacy Policy
             </Link>{" "}
@@ -93,7 +149,7 @@ export const ConsentPreferences: React.FC = () => {
             <Link
               to="/cookie-policy"
               onClick={closePreferences}
-              className="text-brand-blue dark:text-blue-400 underline hover:no-underline font-medium"
+              className="text-primary-ink underline hover:no-underline font-medium"
             >
               Cookie &amp; Storage Policy
             </Link>
@@ -101,11 +157,17 @@ export const ConsentPreferences: React.FC = () => {
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex-1 overflow-y-auto px-6 py-4 space-y-3">
+        <div
+          ref={scrollAreaRef}
+          tabIndex={0}
+          data-lenis-prevent=""
+          aria-label="Consent categories"
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-4 space-y-3 focus:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring"
+        >
           {!storageAvailable && (
             <div
               role="status"
-              className="rounded-md border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 px-3.5 py-2.5 text-xs text-amber-900 dark:text-amber-200"
+              className="hairline-box border-l-2 border-l-[var(--hue-amber)] bg-surface-sunken px-3.5 py-2.5 text-xs text-foreground"
             >
               Browser local storage appears unavailable or blocked. Your choices
               will apply for this visit only and optional integrations remain
@@ -114,9 +176,9 @@ export const ConsentPreferences: React.FC = () => {
           )}
 
           {hasValidConsent && record && (
-            <div className="rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 px-3.5 py-2 text-xs text-slate-600 dark:text-slate-300">
+            <div className="hairline-box bg-surface-sunken px-3.5 py-2 text-xs text-ink-muted">
               Current decision:{" "}
-              <span className="font-medium capitalize">
+              <span className="font-medium capitalize text-foreground">
                 {record.decisionType.replace("_", " ")}
               </span>{" "}
               (valid until{" "}
@@ -153,30 +215,29 @@ export const ConsentPreferences: React.FC = () => {
           })}
         </div>
 
-        <DialogFooter className="px-6 py-4 border-t border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/40 sm:justify-between">
-          <Button
+        <DialogFooter className="px-6 py-4 hairline-t bg-surface-sunken shrink-0 sm:justify-between">
+          <button
             type="button"
             onClick={handleRejectOptional}
-            className="bg-brand-blue hover:bg-brand-navy text-white dark:bg-blue-600 dark:hover:bg-blue-700"
+            className="hud-btn-outline px-4 py-2"
           >
             Reject Optional
-          </Button>
+          </button>
           <div className="flex flex-col-reverse sm:flex-row gap-2">
-            <Button
+            <button
               type="button"
-              variant="outline"
               onClick={() => savePreferences(draft)}
-              className="border-brand-blue dark:border-blue-400 text-brand-blue dark:text-blue-300 hover:bg-brand-blue/10 dark:hover:bg-blue-500/20"
+              className="hud-btn-outline px-4 py-2"
             >
               Save Preferences
-            </Button>
-            <Button
+            </button>
+            <button
               type="button"
               onClick={() => acceptAll("preferences")}
-              className="bg-brand-blue hover:bg-brand-navy text-white dark:bg-blue-600 dark:hover:bg-blue-700"
+              className="hud-btn-primary px-4 py-2"
             >
               Accept All
-            </Button>
+            </button>
           </div>
         </DialogFooter>
       </DialogContent>

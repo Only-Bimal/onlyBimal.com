@@ -6,6 +6,7 @@ import type {
 
 export const CONSENT_STORAGE_KEY = "onlybimal-consent";
 export const THEME_STORAGE_KEY = "portfolio-theme";
+export const SKIN_STORAGE_KEY = "skin";
 
 /**
  * Schema version governs the structure of the persisted ConsentRecord.
@@ -17,7 +18,7 @@ export const CONSENT_SCHEMA_VERSION = 1;
  * Policy version governs material privacy/consent policy updates.
  * Incrementing this invalidates prior decisions and prompts for fresh consent.
  */
-export const CONSENT_POLICY_VERSION = "2026-11-30";
+export const CONSENT_POLICY_VERSION = "2026-12-25";
 
 /**
  * Configurable renewal interval in days (initial proposal subject to legal review).
@@ -49,13 +50,14 @@ export const CONSENT_CATEGORIES: readonly ConsentCategoryConfig[] = [
     id: "preferences",
     name: "Preferences",
     description:
-      "Remembers your visual and interface preferences across visits, such as light or dark theme selection.",
+      "Remembers your visual and interface preferences across visits, such as light/dark mode and visual skin selection (Blueprint or Classic).",
     purpose:
-      "Persists your chosen color theme (portfolio-theme in localStorage). Without permission, theme toggles still work in memory for the current session.",
+      "Persists your chosen color polarity (portfolio-theme in localStorage) and visual skin (skin in localStorage). Without permission, both toggles still work in memory for the current session.",
     required: false,
     defaultEnabled: false,
     associatedServices: [
-      "First-party theme preference (portfolio-theme in localStorage)",
+      "First-party color mode preference (portfolio-theme in localStorage)",
+      "First-party visual skin preference (skin in localStorage)",
     ],
   },
   {
